@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>TechSupport Pro - Detalhes do Chamado</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Estilos Customizados -->
+  <link href="../assets/css/style.css" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--primary)',
+            background: 'var(--background)',
+            surface: 'var(--surface)',
+            'surface-container': 'var(--surface-container)',
+            'surface-container-low': 'var(--surface-container-low)',
+            'surface-container-lowest': 'var(--surface-container-lowest)',
+            'on-surface': 'var(--on-surface)',
+            'on-surface-variant': 'var(--on-surface-variant)',
+            'outline-variant': 'var(--outline-variant)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden min-h-screen">
+
+  <!-- Sidebar Container -->
+  <div id="sidebar-container"></div>
+
+  <!-- Área de Conteúdo Principal -->
+  <main class="ml-[260px] pt-16 min-h-screen flex flex-col transition-colors duration-200">
+    
+    <!-- Header Container -->
+    <div id="header-container"></div>
+    
+    <!-- Canvas Principal -->
+    <div class="p-6 max-w-[1440px] mx-auto w-full flex-grow flex flex-col justify-start">
+      
+      <!-- Breadcrumb e Ações Rápidas -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+        <div>
+          <nav class="flex items-center gap-2 text-xs text-on-surface-variant mb-2">
+            <a class="hover:text-blue-500" href="../index.html">Dashboard</a>
+            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+            <a class="hover:text-blue-500" href="../painel_de_suporte_t_cnico/index.html">Meus Chamados</a>
+            <span class="material-symbols-outlined text-[12px]">chevron_right</span>
+            <span id="breadcrumb-ticket-id" class="text-blue-600 dark:text-blue-400 font-semibold font-mono">#TK-4029</span>
+          </nav>
+          <h2 id="ticket-subject" class="text-2xl font-bold text-slate-800 dark:text-white leading-tight">Instabilidade no link de fibra óptica</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="shareTicket()" class="flex items-center gap-2 px-4 py-2 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold uppercase hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:scale-95 click-feedback">
+            <span class="material-symbols-outlined text-sm">share</span>
+            Compartilhar
+          </button>
+          <button id="resolve-ticket-btn" onclick="resolveCurrentTicket()" class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold uppercase transition-all active:scale-95 shadow click-feedback">
+            <span class="material-symbols-outlined text-sm">task_alt</span>
+            Resolver Chamado
+          </button>
+        </div>
+      </div>
+      
+      <!-- Layout Principal em Colunas (Bento Grid) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Coluna da Esquerda: Informações do Chamado e Comentários (8/12) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          
+          <!-- Detalhes do Chamado -->
+          <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+            <!-- Barra de Status Superior -->
+            <div class="px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 flex justify-between items-center">
+              <div class="flex items-center gap-3">
+                <span id="ticket-priority-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                  ALTA
+                </span>
+                <span id="ticket-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                  Em Atendimento
+                </span>
+              </div>
+              <span id="ticket-id-tag" class="font-mono text-xs font-semibold text-slate-400">ID: #TK-4029</span>
+            </div>
+            
+            <div class="p-6">
+              <!-- Informações Principais Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 p-4 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-200/50 dark:border-slate-800/50">
+                <div>
+                  <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Solicitante</p>
+                  <div class="flex items-center gap-2">
+                    <div id="solicitante-avatar" class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-[10px] font-bold">CS</div>
+                    <p id="ticket-solicitante" class="text-xs font-semibold text-slate-700 dark:text-slate-200">Carlos Silva</p>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Localização</p>
+                  <div class="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                    <span class="material-symbols-outlined text-[16px] text-slate-400">location_on</span>
+                    <span id="ticket-localizacao">Bloco B, Sala 302</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Tempo Restante SLA</p>
+                  <div id="ticket-sla-container" class="flex items-center gap-1.5 text-xs font-bold text-red-500">
+                    <span class="material-symbols-outlined text-[16px]">timer</span>
+                    <span id="ticket-sla">00:14:22</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Descrição -->
+              <div class="space-y-3">
+                <h3 class="text-sm font-bold text-slate-800 dark:text-white uppercase tracking-wider">Descrição do Ocorrido</h3>
+                <p id="ticket-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                  Carregando descrição...
+                </p>
+              </div>
+              
+              <!-- Anexos Fictícios -->
+              <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/60">
+                <h4 class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-sm">attachment</span>
+                  Anexos e Evidências (3)
+                </h4>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  <div onclick="alert('Visualizando anexo: rack_filial_sul.jpg')" class="group relative aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 cursor-pointer">
+                    <img alt="Evidência 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtdNmRlBY7_0BGHLyxFbTBScfQ3gkYLX_0QvokclzPwJNVwslmoQwe_H_YcXQnq5qoNvgaRXXs_Rluqm5IzrHmmjpHjrscit-yKCgEvKkKKfnqptEU5803SMQ96sSho_MoYXhWncadHjj_b6hcSG4idEqpuIRPUZjj3hUdF0sPaSoS05AiCT9Q7p5IjL9PVAlIfpFzDQZ54Wn1y4KtrSMBaUGPWF7LipbmHQnccffVMiL-0r5dxqMNJJU1nWc-hXMasWxgqJevL6I"/>
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white text-md">visibility</span>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-1.5 bg-gradient-to-t from-black/80 to-transparent">
+                      <p class="text-[9px] text-white truncate">rack_filial_sul.jpg</p>
+                    </div>
+                  </div>
+                  <div onclick="alert('Visualizando anexo: latency_report.png')" class="group relative aspect-video bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 cursor-pointer">
+                    <img alt="Evidência 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNeLwfUnUQzYU-cHCxeFXpD-vdDZgPH4gvoSmU762kcHSxeHzgSv3tmpEd6AT6UjIEw48NQ89NdM_FdCBkUKAumtXzdT1GkIySWno3Hlq1uhd8Fdyr0aIuZcCWZdi8GSPotyIwSF3RPT1pWOYTnu2bKK-Z15rRMBgQ95W_sYXzKS81fgzgMwgz7decmWV8AqGhUaYpONLzTbfhmg9x5jFsqhZ122vKqNF8bcR99y0qs8o8DN1ScEVEsnL7AlwrI7r3yZD2E2emI3s"/>
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span class="material-symbols-outlined text-white text-md">visibility</span>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-1.5 bg-gradient-to-t from-black/80 to-transparent">
+                      <p class="text-[9px] text-white truncate">latency_report.png</p>
+                    </div>
+                  </div>
+                  <div onclick="alert('Adicionar anexos adicionais')" class="flex flex-col items-center justify-center gap-1.5 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-lg hover:border-blue-500 hover:bg-blue-50/10 transition-colors cursor-pointer aspect-video">
+                    <span class="material-symbols-outlined text-slate-400">add</span>
+                    <span class="text-[10px] font-semibold text-slate-400">Anexar Arquivo</span>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          
+          <!-- Comentários e Histórico de Atividade -->
+          <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 bg-slate-50 dark:bg-slate-800/40">
+              <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">forum</span>
+              <h3 class="font-bold text-slate-800 dark:text-white uppercase tracking-wider text-xs">Histórico de Atividade & Comentários</h3>
+            </div>
+            
+            <div class="p-6 space-y-6">
+              <!-- Feed de Comentários -->
+              <div id="comments-feed" class="space-y-6">
+                <!-- Injetado dinamicamente pelo JS -->
+              </div>
+              
+              <!-- Input de Novo Comentário -->
+              <div class="pt-6 border-t border-slate-100 dark:border-slate-800/60">
+                <div class="flex items-start gap-4">
+                  <img class="w-10 h-10 rounded-full object-cover border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSKDIZNm_SC4WKeC8rdDk0QtIOsEfacSNJebL9eNNngaqkoGTag2iO_i-FguZaIf5ufhTQqZb07b2f28b_PCvE5Ozo0kFYCifDK55oPvK448G_0XzsVMuzr3Rk__m-JN8mZogVxMqJ2YuMIxF7y_AWf2yPJDORscqUF4EmMS5Jh3VVRvp9J8TRnpgvD4tlkPtNwiUv-7BDXkf8U3rsI3pX51wEmog_eYeQtC8N4r4LGJCz7WWSn84cVDVsoxputIhxCuEnYPNJUFw" alt="Seu Avatar"/>
+                  <div class="flex-grow space-y-3">
+                    <textarea id="comment-text-input" class="w-full border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs bg-surface-container-low focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none text-slate-700 dark:text-slate-200 transition-all" placeholder="Adicionar uma resposta ou nota interna de acompanhamento..." rows="3" required></textarea>
+                    <div class="flex justify-between items-center">
+                      <div class="flex items-center gap-2">
+                        <input class="rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500" id="private-note-checkbox" type="checkbox"/>
+                        <label class="text-xs font-semibold text-on-surface-variant select-none" for="private-note-checkbox">Nota Interna (Técnicos)</label>
+                      </div>
+                      <button onclick="submitNewComment()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold uppercase transition-all active:scale-95 shadow click-feedback">Enviar Resposta</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Coluna da Direita: Atribuição e Métricas do Chamado (4/12) -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+          
+          <!-- Responsável -->
+          <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-6">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Responsável Técnico</h4>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <img id="assignee-avatar" class="w-12 h-12 rounded-full border-2 border-blue-500/20 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArWEPFjV43cnCI09nkdZRVrI-IgLwbeOJnFYoDEqaU2ed2pJX9KJEr6aDOSvkfm5JYqbJolQzDjjjWePYiM7b-DbJgYwxXSIdRZb12sxJNFUaSDKLzkzrF712-vFVMNhR_vpW3LFi_7xSdBwTHKZ6ot0M_TnL2UNlhIptM8oNBHjRdtYm5lPjlcnYjRl9gUeWjUE-3dBTDuKo8JgcVVK_PN6JnXyP47CU5-7KhpNP8Miw-j_PZ-joPLCVpnEV60I6-5v4jbOLlbQY" alt="Técnico"/>
+                <div>
+                  <p id="ticket-responsavel" class="font-bold text-slate-800 dark:text-white text-sm">T. Chico</p>
+                  <p class="text-xs text-on-surface-variant mt-0.5">Analista Nível 2</p>
+                </div>
+              </div>
+              <button onclick="alert('Selecione outro técnico disponível')" class="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/20 rounded-lg transition-colors click-feedback">
+                <span class="material-symbols-outlined text-[20px]">person_add</span>
+              </button>
+            </div>
+            <div class="space-y-3.5 text-xs pt-4 border-t border-slate-100 dark:border-slate-800/60">
+              <div class="flex justify-between">
+                <span class="text-slate-400">Grupo:</span>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Redes e Conectividade</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-400">Especialidade:</span>
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Telecom & WAN</span>
+              </div>
+              <div class="flex gap-2 pt-2">
+                <button onclick="alert('Perfil de T. Chico')" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold transition-colors">Perfil</button>
+                <button onclick="alert('Mensagem enviada no chat interno')" class="p-2 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Metadados da SLA -->
+          <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+              <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Métricas do SLA</h4>
+            </div>
+            <div class="p-6 space-y-6">
+              <div>
+                <div class="flex justify-between items-end mb-2 text-xs">
+                  <span class="text-slate-400 font-medium">Compliance de Resolução</span>
+                  <span id="sla-percentage" class="font-bold text-blue-600 dark:text-blue-400">78%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                  <div id="sla-bar" class="h-full bg-blue-600 w-[78%] transition-all duration-1000"></div>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4 text-xs">
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/30 rounded-lg border border-slate-200/50 dark:border-slate-800/50">
+                  <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-1">Criado Em</p>
+                  <p id="ticket-created-date" class="font-semibold text-slate-700 dark:text-slate-200">15 Ago, 08:32</p>
+                </div>
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/30 rounded-lg border border-slate-200/50 dark:border-slate-800/50">
+                  <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-1">Impacto</p>
+                  <p class="font-semibold text-red-600 dark:text-red-400 font-bold">Geral / Crítico</p>
+                </div>
+              </div>
+              
+              <div class="space-y-3.5 text-xs">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[18px]">category</span>
+                  <div>
+                    <p class="text-slate-400 text-[10px] leading-none mb-1">Categoria de Ativo</p>
+                    <p id="ticket-cat-label" class="font-semibold text-slate-700 dark:text-slate-200">Redes / Link WAN</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[18px]">inventory_2</span>
+                  <div>
+                    <p class="text-slate-400 text-[10px] leading-none mb-1">Ativo Relacionado</p>
+                    <p class="font-semibold text-slate-700 dark:text-slate-200">Core-SW-CUR-01 (ONU)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chamados Similares (Fictício) -->
+          <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-6">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Histórico Similares</h4>
+            <div class="space-y-4 text-xs">
+              <a class="block group hover:bg-slate-50 dark:hover:bg-slate-800/20 p-2 rounded transition-colors" href="#">
+                <div class="flex justify-between items-start mb-1">
+                  <span class="font-bold text-blue-600 dark:text-blue-400 group-hover:underline">#TK-4012</span>
+                  <span class="text-[10px] text-slate-400">12/12/24</span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 font-medium truncate">Oscilação no Link Rádio Contingência</p>
+              </a>
+              <div class="h-[1px] bg-slate-100 dark:bg-slate-800/60"></div>
+              <a class="block group hover:bg-slate-50 dark:hover:bg-slate-800/20 p-2 rounded transition-colors" href="#">
+                <div class="flex justify-between items-start mb-1">
+                  <span class="font-bold text-blue-600 dark:text-blue-400 group-hover:underline">#TK-3995</span>
+                  <span class="text-[10px] text-slate-400">05/11/24</span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 font-medium truncate">Lentidão nos túneis VPN Filiais</p>
+              </a>
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Scripts do Portal -->
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  
+  <script>
+    let currentTicketId = 'TK-4029';
+
+    window.addEventListener('load', () => {
+      // 1. Obtém ID da Query String se houver
+      const urlParams = new URLSearchParams(window.location.search);
+      const idParam = urlParams.get('id');
+      
+      if (idParam && window.AppStorage.getTicketById(idParam)) {
+        currentTicketId = idParam;
+      }
+      
+      // 2. Renderiza Detalhes do Chamado
+      renderTicketDetails();
+      
+      // 3. Renderiza Feed de Comentários
+      renderComments();
+    });
+
+    function renderTicketDetails() {
+      const ticket = window.AppStorage.getTicketById(currentTicketId);
+      if (!ticket) return;
+
+      // Metadados básicos
+      document.getElementById('breadcrumb-ticket-id').innerText = `#${ticket.id}`;
+      document.getElementById('ticket-id-tag').innerText = `ID: #${ticket.id}`;
+      document.getElementById('ticket-subject').innerText = ticket.assunto;
+      document.getElementById('ticket-solicitante').innerText = ticket.solicitante;
+      document.getElementById('ticket-localizacao').innerText = ticket.localizacao;
+      document.getElementById('ticket-responsavel').innerText = ticket.responsavel;
+      document.getElementById('ticket-desc').innerText = ticket.descricao;
+      document.getElementById('ticket-created-date').innerText = `${ticket.data}, 08:32`;
+      document.getElementById('ticket-cat-label').innerText = `${ticket.categoria} / Ativo Relacionado`;
+      
+      // Gerente/Avatar Inicial
+      const initials = ticket.solicitante.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('solicitante-avatar').innerText = initials;
+      
+      // SLA
+      document.getElementById('ticket-sla').innerText = ticket.slaRestante;
+      document.getElementById('sla-percentage').innerText = `${ticket.slaCompliance || 78}%`;
+      document.getElementById('sla-bar').style.width = `${ticket.slaCompliance || 78}%`;
+      
+      // Tratamento especial de SLA se resolvido
+      if (ticket.status === 'Resolvido' || ticket.status === 'Concluído') {
+        document.getElementById('ticket-sla-container').classList.remove('text-red-500');
+        document.getElementById('ticket-sla-container').classList.add('text-green-500');
+        document.getElementById('ticket-sla').innerText = 'Concluído';
+        document.getElementById('resolve-ticket-btn').classList.add('hidden'); // esconde botão resolver
+      } else {
+        document.getElementById('ticket-sla-container').classList.add('text-red-500');
+        document.getElementById('ticket-sla-container').classList.remove('text-green-500');
+        document.getElementById('resolve-ticket-btn').classList.remove('hidden');
+      }
+
+      // Prioridade Badge
+      const prioBadge = document.getElementById('ticket-priority-badge');
+      prioBadge.innerText = ticket.prioridade.toUpperCase();
+      prioBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold ';
+      
+      if (ticket.prioridade === 'Crítica') {
+        prioBadge.classList.add('bg-red-100', 'text-red-800', 'dark:bg-red-950/80', 'dark:text-red-300');
+      } else if (ticket.prioridade === 'Alta') {
+        prioBadge.classList.add('bg-orange-100', 'text-orange-800', 'dark:bg-orange-950/80', 'dark:text-orange-300');
+      } else if (ticket.prioridade === 'Média') {
+        prioBadge.classList.add('bg-yellow-100', 'text-yellow-800', 'dark:bg-yellow-950/80', 'dark:text-yellow-300');
+      } else {
+        prioBadge.classList.add('bg-slate-100', 'text-slate-800', 'dark:bg-slate-800', 'dark:text-slate-400');
+      }
+
+      // Status Badge
+      const statusBadge = document.getElementById('ticket-status-badge');
+      statusBadge.innerText = ticket.status;
+      statusBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold ';
+
+      if (ticket.status === 'Resolvido' || ticket.status === 'Concluído') {
+        statusBadge.classList.add('bg-green-100', 'text-green-800', 'dark:bg-green-950/80', 'dark:text-green-300');
+      } else if (ticket.status === 'Pendente') {
+        statusBadge.classList.add('bg-slate-100', 'text-slate-800', 'dark:bg-slate-800', 'dark:text-slate-400');
+      } else {
+        statusBadge.classList.add('bg-blue-100', 'text-blue-800', 'dark:bg-blue-950/80', 'dark:text-blue-300');
+      }
+    }
+
+    // Renderiza a lista de comentários
+    function renderComments() {
+      const feed = document.getElementById('comments-feed');
+      const comments = window.AppStorage.getComments(currentTicketId);
+      
+      if (comments.length === 0) {
+        feed.innerHTML = `<p class="text-xs text-center text-slate-400 dark:text-slate-500 py-4">Nenhum comentário registrado para este chamado</p>`;
+        return;
+      }
+      
+      feed.innerHTML = comments.map(c => {
+        // Se for uma notificação de sistema
+        if (c.isSystem) {
+          return `
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-slate-100 dark:bg-slate-800 flex items-center justify-center rounded-full border border-slate-200 dark:border-slate-700">
+                <span class="material-symbols-outlined text-[20px] text-slate-500">robot_2</span>
+              </div>
+              <div class="flex-grow">
+                <div class="bg-blue-50/40 dark:bg-blue-950/10 rounded-xl p-4 border border-blue-100/40 dark:border-blue-900/10">
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-bold text-blue-700 dark:text-blue-300">${c.author}</span>
+                    <span class="text-[10px] text-slate-400">${c.time}</span>
+                  </div>
+                  <p class="text-xs italic text-slate-600 dark:text-slate-300">${c.content}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+        // Se for um comentário comum
+        return `
+          <div class="flex gap-4">
+            <img class="w-10 h-10 rounded-full object-cover border border-slate-200" src="${c.avatar || 'https://lh3.googleusercontent.com/aida-public/AB6AXuCrwGaD8uEbfLm9efYMV-sqHN2layhkffvgTQdM08pKX-H8FFB95nIn6O6UlO9so_FDk1PcFHK5GqOSzrNBt5MQXCcpfOO4gj6GeXwUIcoNmLj8btLKiDJR5mMibAukj1Lj0fFJUSxTL_HC44Qv0ehmQ0e3BHZSukf84vdcgWhMjdMCHCDtrqRmAUG86Smc4XEIFQj4PASUPqxrIsUYDdvYCF6t488H6Cjt0octaWq6QQ9Fm1OvnGyFf5SXwzxPZzz6YPzt1oiPpwA'}" alt="Avatar"/>
+            <div class="flex-grow">
+              <div class="bg-slate-50 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-200/50 dark:border-slate-800/50 ${c.isPrivate ? 'border-amber-400 bg-amber-500/5' : ''}">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                    ${c.author}
+                    ${c.isPrivate ? `<span class="px-2 py-0.5 bg-amber-500/20 text-amber-700 dark:text-amber-400 text-[9px] rounded font-bold uppercase">Nota Interna</span>` : ''}
+                  </span>
+                  <span class="text-[10px] text-slate-400">${c.time}</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.content}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Submete um novo comentário
+    function submitNewComment() {
+      const input = document.getElementById('comment-text-input');
+      const content = input.value.trim();
+      
+      if (!content) return;
+      
+      const isPrivate = document.getElementById('private-note-checkbox').checked;
+      
+      const newComment = {
+        author: 'Rodrigo Silva (Você)',
+        avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCSKDIZNm_SC4WKeC8rdDk0QtIOsEfacSNJebL9eNNngaqkoGTag2iO_i-FguZaIf5ufhTQqZb07b2f28b_PCvE5Ozo0kFYCifDK55oPvK448G_0XzsVMuzr3Rk__m-JN8mZogVxMqJ2YuMIxF7y_AWf2yPJDORscqUF4EmMS5Jh3VVRvp9J8TRnpgvD4tlkPtNwiUv-7BDXkf8U3rsI3pX51wEmog_eYeQtC8N4r4LGJCz7WWSn84cVDVsoxputIhxCuEnYPNJUFw',
+        time: 'Agora',
+        content: content,
+        isPrivate: isPrivate
+      };
+      
+      window.AppStorage.addComment(currentTicketId, newComment);
+      
+      // Reseta campos
+      input.value = '';
+      document.getElementById('private-note-checkbox').checked = false;
+      
+      // Cria notificação
+      window.NotificationsManager.add(`Comentário adicionado ao chamado ${currentTicketId}.`);
+      
+      // Re-renderiza feed
+      renderComments();
+    }
+
+    // Marca chamado atual como resolvido
+    function resolveCurrentTicket() {
+      const ticket = window.AppStorage.getTicketById(currentTicketId);
+      if (ticket) {
+        ticket.status = 'Resolvido';
+        window.AppStorage.updateTicket(ticket);
+        
+        // Adiciona comentário de resolução
+        window.AppStorage.addComment(currentTicketId, {
+          author: 'Sistema',
+          avatar: '',
+          isSystem: true,
+          time: 'Agora',
+          content: 'O chamado foi resolvido pelo técnico Rodrigo Silva.'
+        });
+        
+        // Adiciona notificação
+        window.NotificationsManager.add(`Chamado ${currentTicketId} resolvido.`);
+        
+        // Atualiza UI
+        renderTicketDetails();
+        renderComments();
+      }
+    }
+
+    // Compartilhar link fictício
+    function shareTicket() {
+      const shareLink = window.location.href;
+      navigator.clipboard.writeText(shareLink).then(() => {
+        alert('Link do chamado copiado para a área de transferência!');
+      }).catch(err => {
+        alert('Link: ' + shareLink);
+      });
+    }
+  </script>
+</body>
+</html>

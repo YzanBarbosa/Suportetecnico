@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>TechSupport Pro - Relatórios</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Estilos Customizados -->
+  <link href="../assets/css/style.css" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--primary)',
+            background: 'var(--background)',
+            surface: 'var(--surface)',
+            'surface-container': 'var(--surface-container)',
+            'surface-container-low': 'var(--surface-container-low)',
+            'surface-container-lowest': 'var(--surface-container-lowest)',
+            'on-surface': 'var(--on-surface)',
+            'on-surface-variant': 'var(--on-surface-variant)',
+            'outline-variant': 'var(--outline-variant)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden min-h-screen">
+
+  <!-- Sidebar Container -->
+  <div id="sidebar-container"></div>
+
+  <!-- Área de Conteúdo Principal -->
+  <main class="ml-[260px] pt-16 min-h-screen flex flex-col transition-colors duration-200">
+    
+    <!-- Header Container -->
+    <div id="header-container"></div>
+    
+    <!-- Canvas Principal -->
+    <div class="p-6 max-w-[1440px] mx-auto w-full space-y-6">
+      
+      <!-- Cabeçalho de Relatórios -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-800 dark:text-white">Relatórios & Indicadores</h2>
+          <p class="text-on-surface-variant text-sm mt-1">Análise de métricas de performance operacional, eficiência e SLA de suporte técnico.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <select class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs rounded-lg outline-none text-slate-700 dark:text-slate-300 cursor-pointer font-semibold">
+            <option>Últimos 30 dias</option>
+            <option>Este Mês</option>
+            <option>Último Trimestre</option>
+            <option>Ano Atual</option>
+          </select>
+          <button onclick="exportData()" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase shadow transition-all active:scale-95 click-feedback">
+            <span class="material-symbols-outlined text-sm">download</span>
+            Exportar Dados
+          </button>
+        </div>
+      </div>
+      
+      <!-- KPI Resumo Bento Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- SLA Compliance -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm space-y-2">
+          <div class="flex justify-between items-start">
+            <span class="p-2 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-lg material-symbols-outlined text-md leading-none">speed</span>
+            <span class="text-emerald-500 font-bold text-xs flex items-center gap-0.5"><span class="material-symbols-outlined text-sm">trending_up</span>+2.4%</span>
+          </div>
+          <p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Eficiência de SLA</p>
+          <div class="flex items-baseline gap-2">
+            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">94%</h3>
+            <span class="text-xs text-slate-400 font-medium">Meta: 90%</span>
+          </div>
+          <div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-emerald-500 h-full rounded-full" style="width: 94%"></div>
+          </div>
+        </div>
+        
+        <!-- Tempo Médio (TMA) -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm space-y-2">
+          <div class="flex justify-between items-start">
+            <span class="p-2 bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg material-symbols-outlined text-md leading-none">timer</span>
+            <span class="text-red-500 font-bold text-xs flex items-center gap-0.5"><span class="material-symbols-outlined text-sm">trending_up</span>+12m</span>
+          </div>
+          <p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Tempo Médio (TMA)</p>
+          <h3 class="text-3xl font-bold text-slate-800 dark:text-white">1h 24m</h3>
+          <p class="text-[9px] text-slate-400">Leve aumento neste mês</p>
+        </div>
+        
+        <!-- CSAT / Satisfação -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm space-y-2">
+          <div class="flex justify-between items-start">
+            <span class="p-2 bg-amber-100 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-lg material-symbols-outlined text-md leading-none">grade</span>
+            <span class="text-emerald-500 font-bold text-xs">Estável</span>
+          </div>
+          <p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Satisfação CSAT</p>
+          <div class="flex items-baseline gap-1">
+            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">4.8</h3>
+            <span class="text-sm text-slate-400">/ 5</span>
+          </div>
+          <div class="flex gap-0.5 text-amber-500 text-xs">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+          </div>
+        </div>
+        
+        <!-- Total Tickets -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm space-y-2">
+          <div class="flex justify-between items-start">
+            <span class="p-2 bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-lg material-symbols-outlined text-md leading-none">description</span>
+            <span class="text-emerald-500 font-bold text-xs flex items-center gap-0.5"><span class="material-symbols-outlined text-sm">trending_down</span>-5%</span>
+          </div>
+          <p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Total de Chamados</p>
+          <h3 id="report-total-tickets" class="text-3xl font-bold text-slate-800 dark:text-white">--</h3>
+          <p class="text-[9px] text-slate-400">Diminuição da carga de TI</p>
+        </div>
+      </div>
+      
+      <!-- Seção de Visualização de Gráficos (Bento Grid) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Gráfico 1: Chamados por Categoria -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm flex flex-col justify-between">
+          <h4 class="font-bold text-slate-800 dark:text-white uppercase tracking-wider text-xs mb-4">Volume por Categoria de Incidente</h4>
+          <div class="h-64 relative">
+            <canvas id="chart-report-cat-bar"></canvas>
+          </div>
+        </div>
+        
+        <!-- Gráfico 2: SLA Mensal Histórico -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm flex flex-col justify-between">
+          <h4 class="font-bold text-slate-800 dark:text-white uppercase tracking-wider text-xs mb-4">Evolução do Cumprimento do SLA (%)</h4>
+          <div class="h-64 relative">
+            <canvas id="chart-report-sla-line"></canvas>
+          </div>
+        </div>
+        
+        <!-- Gráfico 3: Chamados Resolvidos Semanais -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm flex flex-col justify-between">
+          <h4 class="font-bold text-slate-800 dark:text-white uppercase tracking-wider text-xs mb-4">Taxa Diária de Resolução (Semana)</h4>
+          <div class="h-64 relative">
+            <canvas id="chart-report-resolvidos-area"></canvas>
+          </div>
+        </div>
+        
+        <!-- Gráfico 4: Divisão por Faixa de TMA -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-6 rounded-xl shadow-sm flex flex-col justify-between">
+          <h4 class="font-bold text-slate-800 dark:text-white uppercase tracking-wider text-xs mb-4">Distribuição do Tempo Médio de Atendimento</h4>
+          <div class="h-64 relative">
+            <canvas id="chart-report-tma-donut"></canvas>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Scripts do Portal -->
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/app.js"></script>
+  
+  <script>
+    window.addEventListener('load', () => {
+      // 1. Exibe total de tickets
+      const tickets = window.AppStorage.getTickets();
+      document.getElementById('report-total-tickets').innerText = tickets.length + 1200; // Soma base histórica simulada
+      
+      // 2. Inicializa os Gráficos
+      window.AppCharts.initReportsCharts(
+        'chart-report-cat-bar',
+        'chart-report-sla-line',
+        'chart-report-resolvidos-area',
+        'chart-report-tma-donut'
+      );
+    });
+
+    // Função de exportação fictícia
+    function exportData() {
+      alert('Relatório compilado com sucesso!\nO download do arquivo PDF/Excel iniciará em instantes.');
+    }
+  </script>
+</body>
+</html>

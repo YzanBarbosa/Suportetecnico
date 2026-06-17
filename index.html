@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>TechSupport Pro - Dashboard</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Estilos Customizados -->
+  <link href="./assets/css/style.css" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            // Adaptação para usar variáveis CSS no Tailwind para suportar Dark Mode nativamente
+            primary: 'var(--primary)',
+            background: 'var(--background)',
+            surface: 'var(--surface)',
+            'surface-container': 'var(--surface-container)',
+            'surface-container-low': 'var(--surface-container-low)',
+            'surface-container-lowest': 'var(--surface-container-lowest)',
+            'on-surface': 'var(--on-surface)',
+            'on-surface-variant': 'var(--on-surface-variant)',
+            'outline-variant': 'var(--outline-variant)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden min-h-screen">
+
+  <!-- Sidebar Container (Injetada dinamicamente pelo app.js) -->
+  <div id="sidebar-container"></div>
+
+  <!-- Área de Conteúdo Principal -->
+  <main class="ml-[260px] pt-16 min-h-screen flex flex-col transition-colors duration-200">
+    
+    <!-- Header Container (Injetado dinamicamente pelo app.js) -->
+    <div id="header-container"></div>
+    
+    <!-- Canvas Principal -->
+    <div class="p-6 max-w-[1440px] mx-auto w-full space-y-6">
+      
+      <!-- Cabeçalho da Página -->
+      <div class="flex justify-between items-end">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-800 dark:text-white">Painel de Operações</h2>
+          <p class="text-on-surface-variant text-sm mt-1">Visão geral do suporte técnico corporativo integrado.</p>
+        </div>
+        <a href="./abertura_de_novo_chamado/index.html" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold shadow-md transition-all active:scale-95 click-feedback">
+          <span class="material-symbols-outlined text-[18px]">add</span>
+          Novo Chamado
+        </a>
+      </div>
+      
+      <!-- 1. Cards de Resumo de Status (Bento Grid) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <!-- Chamados Abertos -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <div class="p-2.5 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-lg">
+              <span class="material-symbols-outlined">inbox</span>
+            </div>
+            <span class="text-red-500 font-bold text-xs">+12% hoje</span>
+          </div>
+          <div class="mt-4">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Chamados Abertos</p>
+            <p id="metric-abertos" class="text-3xl font-bold mt-1 text-slate-800 dark:text-white">--</p>
+          </div>
+        </div>
+        <!-- Em Atendimento -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <div class="p-2.5 bg-amber-100 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-lg">
+              <span class="material-symbols-outlined">engineering</span>
+            </div>
+            <span class="text-on-surface-variant text-xs">Estável</span>
+          </div>
+          <div class="mt-4">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Em Andamento</p>
+            <p id="metric-andamento" class="text-3xl font-bold mt-1 text-slate-800 dark:text-white">--</p>
+          </div>
+        </div>
+        <!-- Resolvidos -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <div class="p-2.5 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-lg">
+              <span class="material-symbols-outlined">check_circle</span>
+            </div>
+            <span class="text-emerald-500 font-bold text-xs">Meta: 90%</span>
+          </div>
+          <div class="mt-4">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Resolvidos</p>
+            <p id="metric-resolvidos" class="text-3xl font-bold mt-1 text-slate-800 dark:text-white">--</p>
+          </div>
+        </div>
+        <!-- SLA Médio -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <div class="p-2.5 bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-lg">
+              <span class="material-symbols-outlined">timer</span>
+            </div>
+            <span class="text-indigo-500 font-bold text-xs">Excelente</span>
+          </div>
+          <div class="mt-4">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">SLA Médio</p>
+            <p class="text-3xl font-bold mt-1 text-slate-800 dark:text-white">98.4%</p>
+          </div>
+        </div>
+        <!-- Críticos -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-start">
+            <div class="p-2.5 bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 rounded-lg">
+              <span class="material-symbols-outlined">gpp_maybe</span>
+            </div>
+            <span class="text-red-500 font-bold text-xs animate-pulse">Ação Urgente</span>
+          </div>
+          <div class="mt-4">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Críticos Ativos</p>
+            <p id="metric-criticos" class="text-3xl font-bold mt-1 text-slate-800 dark:text-white">--</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 2. Filtros de Categoria Rápidos -->
+      <div class="flex items-center gap-3 overflow-x-auto no-scrollbar py-1">
+        <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mr-2 whitespace-nowrap">Filtrar Categoria:</span>
+        <button onclick="filterCategory('Todos')" class="cat-filter-btn px-4 py-2 bg-blue-600 text-white rounded-full text-xs font-semibold transition-all click-feedback whitespace-nowrap">Todos</button>
+        <button onclick="filterCategory('Rede')" class="cat-filter-btn px-4 py-2 bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-on-surface-variant rounded-full text-xs font-semibold transition-all click-feedback whitespace-nowrap">Redes & Telecom</button>
+        <button onclick="filterCategory('Hardware')" class="cat-filter-btn px-4 py-2 bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-on-surface-variant rounded-full text-xs font-semibold transition-all click-feedback whitespace-nowrap">Hardware</button>
+        <button onclick="filterCategory('Software')" class="cat-filter-btn px-4 py-2 bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-on-surface-variant rounded-full text-xs font-semibold transition-all click-feedback whitespace-nowrap">Software</button>
+        <button onclick="filterCategory('Acesso')" class="cat-filter-btn px-4 py-2 bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-on-surface-variant rounded-full text-xs font-semibold transition-all click-feedback whitespace-nowrap">Acessos</button>
+        <button onclick="filterCategory('Segurança')" class="cat-filter-btn px-4 py-2 bg-slate-100 hover:bg-blue-100 dark:bg-slate-800 dark:hover:bg-blue-950/40 text-on-surface-variant rounded-full text-xs font-semibold transition-all click-feedback whitespace-nowrap">Segurança</button>
+      </div>
+      
+      <!-- 3. Chamados Recentes -->
+      <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/40">
+          <h3 class="font-bold text-slate-800 dark:text-white">Chamados Ativos Recentes</h3>
+          <span class="text-xs text-on-surface-variant">Exibindo os chamados do sistema</span>
+        </div>
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="bg-slate-100/50 dark:bg-slate-800/20 text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
+                <th class="px-6 py-3.5">ID Ticket</th>
+                <th class="px-6 py-3.5">Assunto</th>
+                <th class="px-6 py-3.5">Categoria</th>
+                <th class="px-6 py-3.5">Prioridade</th>
+                <th class="px-6 py-3.5">Status</th>
+                <th class="px-6 py-3.5 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <!-- Renderizado dinamicamente via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/25 flex justify-between items-center text-xs text-on-surface-variant">
+          <p id="table-summary-text">Carregando chamados...</p>
+          <a href="./painel_de_suporte_t_cnico/index.html" class="text-blue-600 dark:text-blue-400 font-bold hover:underline flex items-center gap-1">
+            Ver Todos no Console
+            <span class="material-symbols-outlined text-[14px]">arrow_right_alt</span>
+          </a>
+        </div>
+      </div>
+      
+      <!-- 4. Seção de Gráficos e Atividades (Bento Grid Secundário) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-6">
+        <!-- Gráfico Volume -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">show_chart</span>
+            <h4 class="font-bold text-slate-800 dark:text-white">Volume de Chamados (7 dias)</h4>
+          </div>
+          <div class="h-48 relative">
+            <canvas id="chart-dashboard-volume"></canvas>
+          </div>
+        </div>
+        
+        <!-- Gráfico Categorias -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-purple-600 dark:text-purple-400">pie_chart</span>
+            <h4 class="font-bold text-slate-800 dark:text-white">Distribuição de Incidentes</h4>
+          </div>
+          <div class="h-48 relative">
+            <canvas id="chart-dashboard-categoria"></canvas>
+          </div>
+        </div>
+        
+        <!-- Atividades Recentes -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-amber-600 dark:text-amber-400">history</span>
+            <h4 class="font-bold text-slate-800 dark:text-white">Atividades Recentes</h4>
+          </div>
+          <div class="flex-1 space-y-3.5 max-h-48 overflow-y-auto pr-1 custom-scrollbar text-xs">
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5"></span>
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Ticket TK-4029 atualizado por Fabiano Costa</p>
+                <span class="text-[10px] text-slate-400">Há 10 min</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-500 mt-1.5"></span>
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Chamado TK-4031 encerrado com sucesso</p>
+                <span class="text-[10px] text-slate-400">Há 35 min</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5"></span>
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Novo chamado aberto: TK-4037 por Marcos Lira</p>
+                <span class="text-[10px] text-slate-400">Há 1 hora</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5"></span>
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Backup diário de banco de dados concluído</p>
+                <span class="text-[10px] text-slate-400">Há 3 horas</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5"></span>
+              <div>
+                <p class="font-semibold text-slate-700 dark:text-slate-200">Servidor SRV-01 reiniciado após atualização</p>
+                <span class="text-[10px] text-slate-400">Há 4 horas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Scripts do Portal -->
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/notifications.js"></script>
+  <script src="./assets/js/charts.js"></script>
+  <script src="./assets/js/app.js"></script>
+  
+  <script>
+    let currentCategoryFilter = 'Todos';
+
+    // Ao carregar a página
+    window.addEventListener('load', () => {
+      renderDashboard();
+      // Inicializa os gráficos
+      window.AppCharts.initDashboardCharts('chart-dashboard-volume', 'chart-dashboard-categoria');
+    });
+
+    // Recalcula e renderiza as métricas e a tabela
+    function renderDashboard() {
+      const tickets = window.AppStorage.getTickets();
+      
+      // Cálculo de métricas
+      const abertos = tickets.filter(t => t.status === 'Pendente' || t.status === 'Em andamento').length;
+      const andamento = tickets.filter(t => t.status === 'Em andamento').length;
+      const resolvidos = tickets.filter(t => t.status === 'Resolvido' || t.status === 'Concluído').length;
+      const criticos = tickets.filter(t => t.prioridade === 'Crítica' && t.status !== 'Resolvido' && t.status !== 'Concluído').length;
+      
+      document.getElementById('metric-abertos').innerText = abertos;
+      document.getElementById('metric-andamento').innerText = andamento;
+      document.getElementById('metric-resolvidos').innerText = resolvidos;
+      document.getElementById('metric-criticos').innerText = criticos;
+      
+      // Filtra chamados para exibição na tabela
+      let filteredTickets = tickets;
+      if (currentCategoryFilter !== 'Todos') {
+        filteredTickets = tickets.filter(t => t.categoria === currentCategoryFilter);
+      }
+      
+      // Limita a tabela para os últimos 5
+      const recentTickets = filteredTickets.slice(0, 5);
+      const tableBody = document.getElementById('tickets-table-body');
+      
+      if (recentTickets.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="px-6 py-8 text-center text-xs text-slate-400 dark:text-slate-500">Nenhum chamado ativo nesta categoria</td>
+          </tr>
+        `;
+        document.getElementById('table-summary-text').innerText = `Exibindo 0 de 0 chamados`;
+        return;
+      }
+      
+      tableBody.innerHTML = recentTickets.map(t => {
+        // Cores de prioridade
+        let priorityBadge = '';
+        if (t.prioridade === 'Crítica') {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-red-600"></span>
+              <span class="text-red-600 dark:text-red-400 font-bold text-xs">Crítica</span>
+            </div>
+          `;
+        } else if (t.prioridade === 'Alta') {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+              <span class="text-orange-500 dark:text-orange-400 font-semibold text-xs">Alta</span>
+            </div>
+          `;
+        } else if (t.prioridade === 'Média') {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+              <span class="text-yellow-600 dark:text-yellow-400 text-xs">Média</span>
+            </div>
+          `;
+        } else {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">Baixa</span>
+            </div>
+          `;
+        }
+
+        // Cores de status
+        let statusBadge = '';
+        if (t.status === 'Resolvido' || t.status === 'Concluído') {
+          statusBadge = `<span class="px-2.5 py-1 bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 rounded-full text-[10px] font-bold">Resolvido</span>`;
+        } else if (t.status === 'Pendente') {
+          statusBadge = `<span class="px-2.5 py-1 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 rounded-full text-[10px] font-semibold">Pendente</span>`;
+        } else if (t.status === 'Validando') {
+          statusBadge = `<span class="px-2.5 py-1 bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 rounded-full text-[10px] font-semibold">Validando</span>`;
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 rounded-full text-[10px] font-bold">Em Progresso</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors group">
+            <td class="px-6 py-4 font-mono text-xs font-bold text-blue-600 dark:text-blue-400">${t.id}</td>
+            <td class="px-6 py-4">
+              <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">${t.assunto}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Abertura: ${t.data} - Setor: ${t.departamento}</div>
+            </td>
+            <td class="px-6 py-4">
+              <span class="px-2 py-0.5 bg-blue-100/50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 text-[10px] font-semibold rounded uppercase">${t.categoria}</span>
+            </td>
+            <td class="px-6 py-4">${priorityBadge}</td>
+            <td class="px-6 py-4">${statusBadge}</td>
+            <td class="px-6 py-4 text-right">
+              <div class="flex justify-end gap-2">
+                <a href="./detalhes_do_chamado_tk_4029/index.html?id=${t.id}" class="px-2.5 py-1 text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded font-semibold transition-colors">Visualizar</a>
+                ${t.status !== 'Resolvido' && t.status !== 'Concluído' ? `
+                  <button onclick="resolveTicket('${t.id}')" class="px-2.5 py-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded font-medium transition-all active:scale-95 click-feedback">Resolver</button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      
+      document.getElementById('table-summary-text').innerText = `Exibindo ${recentTickets.length} de ${filteredTickets.length} chamados ativos`;
+    }
+
+    // Filtragem por Categoria
+    function filterCategory(catName) {
+      currentCategoryFilter = catName;
+      
+      // Atualiza estado ativo dos botões
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        if (btn.innerText === (catName === 'Rede' ? 'Redes & Telecom' : catName === 'Acesso' ? 'Acessos' : catName)) {
+          btn.classList.remove('bg-slate-100', 'text-on-surface-variant', 'dark:bg-slate-800');
+          btn.classList.add('bg-blue-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-blue-600', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-on-surface-variant', 'dark:bg-slate-800');
+        }
+      });
+      
+      renderDashboard();
+    }
+
+    // Resolve o ticket diretamente na Dashboard
+    function resolveTicket(id) {
+      const ticket = window.AppStorage.getTicketById(id);
+      if (ticket) {
+        ticket.status = 'Resolvido';
+        window.AppStorage.updateTicket(ticket);
+        
+        // Adiciona um comentário automático
+        window.AppStorage.addComment(id, {
+          author: 'Sistema',
+          avatar: '',
+          isSystem: true,
+          time: 'Agora',
+          content: 'O chamado foi marcado como Resolvido a partir do painel de operações.'
+        });
+        
+        // Adiciona notificação
+        window.NotificationsManager.add(`Chamado ${id} resolvido.`);
+        
+        renderDashboard();
+        // Atualiza gráficos
+        window.AppCharts.initDashboardCharts('chart-dashboard-volume', 'chart-dashboard-categoria');
+      }
+    }
+  </script>
+</body>
+</html>

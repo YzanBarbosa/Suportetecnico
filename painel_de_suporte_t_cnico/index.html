@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>TechSupport Pro - Console Técnico</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Estilos Customizados -->
+  <link href="../assets/css/style.css" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--primary)',
+            background: 'var(--background)',
+            surface: 'var(--surface)',
+            'surface-container': 'var(--surface-container)',
+            'surface-container-low': 'var(--surface-container-low)',
+            'surface-container-lowest': 'var(--surface-container-lowest)',
+            'on-surface': 'var(--on-surface)',
+            'on-surface-variant': 'var(--on-surface-variant)',
+            'outline-variant': 'var(--outline-variant)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden min-h-screen">
+
+  <!-- Sidebar Container -->
+  <div id="sidebar-container"></div>
+
+  <!-- Área de Conteúdo Principal -->
+  <main class="ml-[260px] pt-16 min-h-screen flex flex-col transition-colors duration-200">
+    
+    <!-- Header Container -->
+    <div id="header-container"></div>
+    
+    <!-- Canvas Principal -->
+    <div class="p-6 max-w-[1440px] mx-auto w-full space-y-6">
+      
+      <!-- Cabeçalho da Página -->
+      <div class="flex justify-between items-end">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-800 dark:text-white">Console Operacional</h2>
+          <p class="text-on-surface-variant text-sm mt-1">Gerenciamento de chamados atribuídos a você e monitoramento de SLA pessoal.</p>
+        </div>
+      </div>
+      
+      <!-- Indicadores Operacionais do Técnico (Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Tickets Ativos -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm">
+          <div class="flex justify-between items-start">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Chamados Ativos</p>
+            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">pending_actions</span>
+          </div>
+          <p id="tech-actives-count" class="text-3xl font-bold mt-2 text-slate-800 dark:text-white">--</p>
+          <span class="text-[10px] text-slate-400 mt-2 block">Aguardando atendimento ou em progresso</span>
+        </div>
+        <!-- Resolvidos Pessoal -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm">
+          <div class="flex justify-between items-start">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Chamados Resolvidos</p>
+            <span class="material-symbols-outlined text-green-600 dark:text-green-400">task_alt</span>
+          </div>
+          <p id="tech-resolved-count" class="text-3xl font-bold mt-2 text-slate-800 dark:text-white">--</p>
+          <span class="text-[10px] text-slate-400 mt-2 block">Ciclo encerrado na plataforma</span>
+        </div>
+        <!-- SLA Pessoal -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm">
+          <div class="flex justify-between items-start">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">SLA Pessoal</p>
+            <span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400">verified</span>
+          </div>
+          <p class="text-3xl font-bold mt-2 text-slate-800 dark:text-white">96.8%</p>
+          <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-2 block">Dentro da meta de conformidade</span>
+        </div>
+        <!-- Tempo Médio Resposta -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-sm">
+          <div class="flex justify-between items-start">
+            <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider">Tempo Médio (TMR)</p>
+            <span class="material-symbols-outlined text-purple-600 dark:text-purple-400">hourglass_empty</span>
+          </div>
+          <p class="text-3xl font-bold mt-2 text-slate-800 dark:text-white">1h 15m</p>
+          <span class="text-[10px] text-slate-400 mt-2 block">Média móvel dos últimos 30 dias</span>
+        </div>
+      </div>
+      
+      <!-- Filtros e Barra de Ações Rápidas -->
+      <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div class="flex flex-wrap items-center gap-4">
+          <!-- Filtro Status -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-on-surface-variant whitespace-nowrap">Status:</span>
+            <select id="filter-status" onchange="applyFilters()" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs rounded-lg outline-none text-slate-700 dark:text-slate-300 cursor-pointer">
+              <option value="Todos">Todos</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Em andamento">Em Andamento</option>
+              <option value="Resolvido">Resolvido</option>
+            </select>
+          </div>
+          
+          <!-- Filtro Prioridade -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-on-surface-variant whitespace-nowrap">Prioridade:</span>
+            <select id="filter-priority" onchange="applyFilters()" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs rounded-lg outline-none text-slate-700 dark:text-slate-300 cursor-pointer">
+              <option value="Todos">Todos</option>
+              <option value="Crítica">Crítica</option>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Pesquisa Rápida Local -->
+        <div class="relative w-full md:w-64">
+          <span class="material-symbols-outlined text-slate-400 text-sm absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="quick-search" oninput="applyFilters()" class="pl-9 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs rounded-lg w-full outline-none text-slate-700 dark:text-slate-300 focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 transition-all" placeholder="Pesquisar nesta lista..."/>
+        </div>
+      </div>
+      
+      <!-- Tabela Principal de Chamados Atribuídos -->
+      <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left table-stripe">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/40 text-on-surface-variant text-[11px] uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
+                <th class="px-6 py-3.5">ID Ticket</th>
+                <th class="px-6 py-3.5">Assunto</th>
+                <th class="px-6 py-3.5">Solicitante</th>
+                <th class="px-6 py-3.5">Prioridade</th>
+                <th class="px-6 py-3.5">Status</th>
+                <th class="px-6 py-3.5">SLA Restante</th>
+                <th class="px-6 py-3.5 text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tech-tickets-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <!-- Renderizado via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/20 flex justify-between items-center text-xs text-on-surface-variant">
+          <p id="tech-table-summary">Carregando lista...</p>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- Scripts do Portal -->
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  
+  <script>
+    // Inicialização ao carregar a página
+    window.addEventListener('load', () => {
+      renderTechConsole();
+    });
+
+    // Renderiza console operacional
+    function renderTechConsole() {
+      const tickets = window.AppStorage.getTickets();
+      
+      // Filtra chamados atribuídos a "T. Chico" (técnico atual)
+      const chicaoTickets = tickets.filter(t => t.responsavel === 'T. Chico');
+      
+      // Contagem de indicadores
+      const activeCount = chicaoTickets.filter(t => t.status === 'Pendente' || t.status === 'Em andamento').length;
+      const resolvedCount = chicaoTickets.filter(t => t.status === 'Resolvido' || t.status === 'Concluído').length;
+      
+      document.getElementById('tech-actives-count').innerText = activeCount;
+      document.getElementById('tech-resolved-count').innerText = resolvedCount;
+      
+      applyFilters();
+    }
+
+    // Aplicação combinada de filtros de Status, Prioridade e Pesquisa Rápida
+    function applyFilters() {
+      const tickets = window.AppStorage.getTickets();
+      const techTickets = tickets.filter(t => t.responsavel === 'T. Chico');
+      
+      const statusFilter = document.getElementById('filter-status').value;
+      const priorityFilter = document.getElementById('filter-priority').value;
+      const searchQuery = document.getElementById('quick-search').value.toLowerCase().trim();
+      
+      let filtered = techTickets;
+      
+      // 1. Filtro de Status
+      if (statusFilter !== 'Todos') {
+        filtered = filtered.filter(t => t.status === statusFilter);
+      }
+      
+      // 2. Filtro de Prioridade
+      if (priorityFilter !== 'Todos') {
+        filtered = filtered.filter(t => t.prioridade === priorityFilter);
+      }
+      
+      // 3. Filtro de Busca Textual
+      if (searchQuery.length > 0) {
+        filtered = filtered.filter(t => 
+          t.id.toLowerCase().includes(searchQuery) ||
+          t.assunto.toLowerCase().includes(searchQuery) ||
+          t.solicitante.toLowerCase().includes(searchQuery)
+        );
+      }
+      
+      // Renderiza na tabela
+      const tableBody = document.getElementById('tech-tickets-table-body');
+      
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="px-6 py-10 text-center text-xs text-slate-400 dark:text-slate-500">Nenhum chamado atribuído atende aos filtros aplicados</td>
+          </tr>
+        `;
+        document.getElementById('tech-table-summary').innerText = `Exibindo 0 chamados`;
+        return;
+      }
+      
+      tableBody.innerHTML = filtered.map(t => {
+        // Cores de prioridade
+        let priorityBadge = '';
+        if (t.prioridade === 'Crítica') {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+              <span class="text-red-600 dark:text-red-400 font-bold text-xs">Crítica</span>
+            </div>
+          `;
+        } else if (t.prioridade === 'Alta') {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+              <span class="text-orange-500 dark:text-orange-400 font-semibold text-xs">Alta</span>
+            </div>
+          `;
+        } else if (t.prioridade === 'Média') {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-yellow-500"></span>
+              <span class="text-yellow-600 dark:text-yellow-400 text-xs">Média</span>
+            </div>
+          `;
+        } else {
+          priorityBadge = `
+            <div class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span class="text-slate-500 dark:text-slate-400 text-xs">Baixa</span>
+            </div>
+          `;
+        }
+
+        // Cores de status
+        let statusBadge = '';
+        if (t.status === 'Resolvido' || t.status === 'Concluído') {
+          statusBadge = `<span class="px-2 py-0.5 bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 text-[10px] font-bold rounded-full">Resolvido</span>`;
+        } else if (t.status === 'Pendente') {
+          statusBadge = `<span class="px-2 py-0.5 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-[10px] font-semibold rounded-full">Pendente</span>`;
+        } else {
+          statusBadge = `<span class="px-2 py-0.5 bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 text-[10px] font-bold rounded-full">Em Atendimento</span>`;
+        }
+
+        // SLA visual
+        let slaText = t.slaRestante;
+        let slaClass = 'text-slate-600 dark:text-slate-400';
+        if (t.status === 'Resolvido' || t.status === 'Concluído') {
+          slaText = 'Encerrado';
+          slaClass = 'text-emerald-600 dark:text-emerald-400 font-semibold';
+        } else if (t.prioridade === 'Crítica' || t.prioridade === 'Alta') {
+          slaClass = 'text-red-500 font-bold';
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
+            <td class="px-6 py-4 font-mono text-xs font-bold text-blue-600 dark:text-blue-400">${t.id}</td>
+            <td class="px-6 py-4">
+              <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">${t.assunto}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Cat: ${t.categoria} | Setor: ${t.departamento}</div>
+            </td>
+            <td class="px-6 py-4 text-xs font-medium text-slate-700 dark:text-slate-200">${t.solicitante}</td>
+            <td class="px-6 py-4">${priorityBadge}</td>
+            <td class="px-6 py-4">${statusBadge}</td>
+            <td class="px-6 py-4 text-xs ${slaClass}">${slaText}</td>
+            <td class="px-6 py-4 text-right">
+              <a href="../detalhes_do_chamado_tk_4029/index.html?id=${t.id}" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold transition-all active:scale-95 click-feedback">Acessar</a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      
+      document.getElementById('tech-table-summary').innerText = `Exibindo ${filtered.length} chamados de ${techTickets.length} totais`;
+    }
+  </script>
+</body>
+</html>

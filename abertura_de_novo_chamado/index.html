@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>TechSupport Pro - Novo Chamado</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fontes e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Estilos Customizados -->
+  <link href="../assets/css/style.css" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: 'var(--primary)',
+            background: 'var(--background)',
+            surface: 'var(--surface)',
+            'surface-container': 'var(--surface-container)',
+            'surface-container-low': 'var(--surface-container-low)',
+            'surface-container-lowest': 'var(--surface-container-lowest)',
+            'on-surface': 'var(--on-surface)',
+            'on-surface-variant': 'var(--on-surface-variant)',
+            'outline-variant': 'var(--outline-variant)'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden min-h-screen">
+
+  <!-- Sidebar Container -->
+  <div id="sidebar-container"></div>
+
+  <!-- Área de Conteúdo Principal -->
+  <main class="ml-[260px] pt-16 min-h-screen flex flex-col transition-colors duration-200">
+    
+    <!-- Header Container -->
+    <div id="header-container"></div>
+    
+    <!-- Canvas Principal -->
+    <div class="p-6 max-w-[1440px] mx-auto w-full flex-grow flex flex-col justify-start">
+      <div class="max-w-[800px] mx-auto w-full space-y-6">
+        
+        <!-- Cabeçalho -->
+        <div class="flex items-center gap-4">
+          <a href="../index.html" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 text-on-surface-variant rounded-full transition-colors active:scale-90 click-feedback">
+            <span class="material-symbols-outlined text-lg leading-none">arrow_back</span>
+          </a>
+          <div>
+            <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Abertura de Chamado</h2>
+            <p class="text-on-surface-variant text-xs mt-1">Preencha as informações detalhadas para solicitar suporte técnico especializado.</p>
+          </div>
+        </div>
+        
+        <!-- Formulário -->
+        <div class="bg-surface border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-8">
+          <form id="new-ticket-form" class="space-y-6">
+            
+            <!-- Linha 1: Solicitante e E-mail -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="solicitante">Nome do Solicitante <span class="text-red-500">*</span></label>
+                <input class="w-full px-4 py-2.5 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-700 dark:text-slate-200 transition-all" id="solicitante" required placeholder="Ex: Carlos Silva" type="text"/>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="email">E-mail Corporativo <span class="text-red-500">*</span></label>
+                <input class="w-full px-4 py-2.5 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-700 dark:text-slate-200 transition-all" id="email" required placeholder="Ex: carlos.silva@empresa.com" type="email"/>
+              </div>
+            </div>
+            
+            <!-- Linha 2: Departamento e Localização -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="departamento">Departamento <span class="text-red-500">*</span></label>
+                <input class="w-full px-4 py-2.5 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-700 dark:text-slate-200 transition-all" id="departamento" required placeholder="Ex: Financeiro" type="text"/>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="localizacao">Localização / Setor <span class="text-red-500">*</span></label>
+                <input class="w-full px-4 py-2.5 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-700 dark:text-slate-200 transition-all" id="localizacao" required placeholder="Ex: Bloco B, Sala 302" type="text"/>
+              </div>
+            </div>
+            
+            <!-- Linha 3: Categoria e Assunto -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="categoria">Categoria <span class="text-red-500">*</span></label>
+                <select class="w-full px-4 py-2.5 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-700 dark:text-slate-200 cursor-pointer transition-all" id="categoria" required>
+                  <option disabled="" selected="" value="">Selecione a categoria</option>
+                  <option value="Hardware">Hardware</option>
+                  <option value="Software">Software</option>
+                  <option value="Rede">Rede / Telecomunicações</option>
+                  <option value="Segurança">Segurança</option>
+                  <option value="Acesso">Controle de Acesso</option>
+                  <option value="Telefonia">Telefonia</option>
+                </select>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="assunto">Assunto / Título Resumido <span class="text-red-500">*</span></label>
+                <input class="w-full px-4 py-2.5 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-slate-700 dark:text-slate-200 transition-all" id="assunto" required placeholder="Ex: Monitor piscando ou sem imagem" type="text"/>
+              </div>
+            </div>
+            
+            <!-- Prioridades (Radio Customizados) -->
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Prioridade de Atendimento</label>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Baixa -->
+                <label class="cursor-pointer group">
+                  <input class="hidden peer" name="prioridade" value="Baixa" type="radio"/>
+                  <div class="py-2 px-3 border border-slate-300 dark:border-slate-700 rounded-lg text-center transition-all peer-checked:bg-slate-100 dark:peer-checked:bg-slate-800 peer-checked:border-slate-500 hover:border-slate-400">
+                    <span class="block text-xs font-semibold text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white">Baixa</span>
+                  </div>
+                </label>
+                <!-- Média -->
+                <label class="cursor-pointer group">
+                  <input checked="" class="hidden peer" name="prioridade" value="Média" type="radio"/>
+                  <div class="py-2 px-3 border border-slate-300 dark:border-slate-700 rounded-lg text-center transition-all peer-checked:bg-yellow-50/20 dark:peer-checked:bg-yellow-950/20 peer-checked:border-yellow-500 hover:border-yellow-400">
+                    <span class="block text-xs font-semibold text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white">Média</span>
+                  </div>
+                </label>
+                <!-- Alta -->
+                <label class="cursor-pointer group">
+                  <input class="hidden peer" name="prioridade" value="Alta" type="radio"/>
+                  <div class="py-2 px-3 border border-slate-300 dark:border-slate-700 rounded-lg text-center transition-all peer-checked:bg-orange-50/20 dark:peer-checked:bg-orange-950/20 peer-checked:border-orange-500 hover:border-orange-400">
+                    <span class="block text-xs font-semibold text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white">Alta</span>
+                  </div>
+                </label>
+                <!-- Crítica -->
+                <label class="cursor-pointer group">
+                  <input class="hidden peer" name="prioridade" value="Crítica" type="radio"/>
+                  <div class="py-2 px-3 border border-slate-300 dark:border-slate-700 rounded-lg text-center transition-all peer-checked:bg-red-50/20 dark:peer-checked:bg-red-950/20 peer-checked:border-red-500 hover:border-red-400">
+                    <span class="block text-xs font-semibold text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white">Crítica</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+            
+            <!-- Descrição -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider" for="descricao">Descrição Detalhada do Ocorrido <span class="text-red-500">*</span></label>
+              <textarea class="w-full px-4 py-3 bg-surface-container-low border border-slate-300 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none resize-none text-slate-700 dark:text-slate-200 transition-all" id="descricao" required placeholder="Descreva de forma detalhada o problema, sintomas e impactos observados..." rows="5"></textarea>
+            </div>
+            
+            <!-- Anexo Zona de Drag and Drop -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Evidências / Anexos</label>
+              <div class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 flex flex-col items-center justify-center bg-surface-container-low hover:bg-slate-100/50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer group" id="drop-area">
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <span class="material-symbols-outlined text-[24px]">upload_file</span>
+                </div>
+                <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Clique para selecionar ou arraste arquivos aqui</p>
+                <p class="text-[10px] text-slate-400 mt-1">Imagens PNG, JPG ou PDFs (Máximo 10MB)</p>
+                <input class="hidden" id="file-input" multiple="" type="file"/>
+                
+                <div id="file-list-preview" class="hidden mt-4 w-full text-center">
+                  <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                    <span id="file-count-text">0 arquivo(s) selecionado(s)</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Ações -->
+            <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-800">
+              <a href="../index.html" class="px-5 py-2.5 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold uppercase rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors click-feedback">
+                Cancelar
+              </a>
+              <button class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase rounded-lg shadow-md transition-all active:scale-95 flex items-center gap-2 click-feedback" type="submit">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                Enviar Solicitação
+              </button>
+            </div>
+            
+          </form>
+        </div>
+        
+        <!-- Caixa informativa -->
+        <div class="bg-blue-50 dark:bg-blue-950/20 border border-blue-100 dark:border-blue-900/30 rounded-xl p-5 flex gap-4">
+          <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 mt-0.5">info</span>
+          <div class="space-y-1">
+            <p class="text-xs font-bold text-blue-800 dark:text-blue-300">Aviso sobre o SLA de Atendimento</p>
+            <p class="text-[11px] text-blue-700/80 dark:text-blue-400/80 leading-relaxed">O prazo padrão para resoluções de nível Média/Baixa é de até 24 horas úteis. Casos críticos que interrompam operações corporativas devem ser classificados como "Crítica" para acionamento imediato da equipe de plantão NOC.</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Sucesso -->
+  <div id="success-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-surface border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-md w-full p-6 text-center transform scale-95 transition-transform duration-300 animate-in space-y-6">
+      <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto shadow-inner">
+        <span class="material-symbols-outlined text-[36px] font-bold">check</span>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-slate-800 dark:text-white">Chamado Aberto com Sucesso!</h3>
+        <p class="text-on-surface-variant text-xs mt-1">Sua solicitação foi registrada em nossa base corporativa.</p>
+      </div>
+      <div class="bg-slate-50 dark:bg-slate-800/40 py-3 px-6 rounded-xl border border-slate-200 dark:border-slate-800 inline-block font-mono text-lg font-bold text-blue-600 dark:text-blue-400" id="generated-ticket-id">
+        TK-XXXX
+      </div>
+      <div class="flex flex-col gap-2 pt-2">
+        <button id="modal-view-details-btn" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold uppercase shadow click-feedback">
+          Visualizar Ticket
+        </button>
+        <a href="../index.html" class="w-full py-2.5 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-xs font-bold uppercase transition-colors click-feedback">
+          Voltar para a Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts do Portal -->
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  
+  <script>
+    // Inicialização da Zona de Drop de Arquivo
+    const dropArea = document.getElementById('drop-area');
+    const fileInput = document.getElementById('file-input');
+    const filePreview = document.getElementById('file-list-preview');
+    const fileCountText = document.getElementById('file-count-text');
+
+    dropArea.addEventListener('click', () => fileInput.click());
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropArea.classList.add('bg-slate-100', 'dark:bg-slate-800', 'border-blue-500');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropArea.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'border-blue-500');
+      }, false);
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      handleFiles(files);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+      if (files.length > 0) {
+        filePreview.classList.remove('hidden');
+        fileCountText.innerText = `${files.length} arquivo(s) selecionado(s) pronto(s) para envio.`;
+      } else {
+        filePreview.classList.add('hidden');
+      }
+    }
+
+    // Processamento do Formulário
+    const form = document.getElementById('new-ticket-form');
+    const successModal = document.getElementById('success-modal');
+    const modalViewBtn = document.getElementById('modal-view-details-btn');
+    const generatedIdEl = document.getElementById('generated-ticket-id');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const tickets = window.AppStorage.getTickets();
+      
+      // Gera número incremental TK-XXXX
+      let nextNum = 4039; // início padrão se vazio
+      if (tickets.length > 0) {
+        // Encontra o maior número de ID atual
+        const nums = tickets.map(t => {
+          const part = t.id.split('-')[1];
+          return parseInt(part, 10);
+        }).filter(n => !isNaN(n));
+        
+        if (nums.length > 0) {
+          nextNum = Math.max(...nums) + 1;
+        }
+      }
+      
+      const newId = `TK-${nextNum}`;
+      
+      // Obtém valores
+      const prioridadeVal = document.querySelector('input[name="prioridade"]:checked').value;
+      const dataHoje = new Date().toLocaleDateString('pt-BR');
+      
+      const newTicket = {
+        id: newId,
+        assunto: document.getElementById('assunto').value,
+        solicitante: document.getElementById('solicitante').value,
+        email: document.getElementById('email').value,
+        departamento: document.getElementById('departamento').value,
+        categoria: document.getElementById('categoria').value,
+        prioridade: prioridadeVal,
+        status: 'Pendente',
+        data: dataHoje,
+        responsavel: 'T. Chico',
+        descricao: document.getElementById('descricao').value,
+        localizacao: document.getElementById('localizacao').value,
+        slaRestante: prioridadeVal === 'Crítica' ? '00:30:00' : prioridadeVal === 'Alta' ? '04:00:00' : '24:00:00',
+        slaCompliance: 100
+      };
+      
+      // Salva no LocalStorage
+      window.AppStorage.saveTicket(newTicket);
+      
+      // Cria notificação
+      window.NotificationsManager.add(`Novo chamado criado: ${newId} - ${newTicket.assunto}`);
+      
+      // Prepara modal
+      generatedIdEl.innerText = newId;
+      modalViewBtn.onclick = () => {
+        window.location.href = `../detalhes_do_chamado_tk_4029/index.html?id=${newId}`;
+      };
+      
+      // Mostra o modal de sucesso
+      successModal.classList.remove('hidden');
+      
+      // Reseta formulário
+      form.reset();
+      filePreview.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
